@@ -4,7 +4,8 @@ import { ImageResponse } from 'next/og';
 export const runtime = 'edge';
 
 export function GET() {
-  const drawers = Array.from({ length: 24 }, (_, i) => i);
+  const rows = Array.from({ length: 8 }, (_, i) => i);
+  const cols = [0, 1, 2];
   return new ImageResponse(
     (
       <div style={{ width: '100%', height: '100%', display: 'flex', alignItems: 'center', justifyContent: 'center', background: 'linear-gradient(#3a2418, #1c110c)' }}>
@@ -19,10 +20,14 @@ export function GET() {
             <rect x="148" y="118" width="26" height="22" fill="#f6e7cc" />
             <polygon points="144,120 161,104 178,120" fill="#f6e7cc" />
           </svg>
-          <div style={{ display: 'flex', flexWrap: 'wrap', width: 420, padding: 14, gap: 8, background: '#b52f28', border: '6px solid #8f231e' }}>
-            {drawers.map(i => (
-              <div key={i} style={{ width: 90, height: 40, background: '#cf3b32', borderRadius: 4, display: 'flex', justifyContent: 'center' }}>
-                <div style={{ width: 22, height: 10, background: '#3a0e0b', borderRadius: '0 0 11px 11px', marginTop: 5 }} />
+          <div style={{ display: 'flex', flexDirection: 'column', width: 420, padding: 14, gap: 8, background: '#b52f28', border: '6px solid #8f231e' }}>
+            {rows.map(r => (
+              <div key={r} style={{ display: 'flex', gap: 8 }}>
+                {cols.map(c => (
+                  <div key={c} style={{ flex: 1, height: 40, background: '#cf3b32', borderRadius: 4, display: 'flex', justifyContent: 'center' }}>
+                    <div style={{ width: 22, height: 10, background: '#3a0e0b', borderRadius: '0 0 11px 11px', marginTop: 5 }} />
+                  </div>
+                ))}
               </div>
             ))}
           </div>
