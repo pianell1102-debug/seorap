@@ -23,13 +23,14 @@ const TEMPLATES = [
   '{n}에게 아무 말이나 남겨줘!',
   '{n}를 처음 알게 된 계기는?',
   '{n}를 처음 만났을 때와 지금, 인상이 달라졌다면?',
-  '{n}와 하고 싶은 건?'
+  '{n}와 하고 싶은 건?',
+  '{n}는 어떤 사람이야?'
 ];
 
 export const QUESTION_COUNT = TEMPLATES.length;
 
 // 친구에게 새로 보여줄 질문 번호예요. 빠진 번호는 이미 받은 쪽지를 위해 목록에만 남겨둔 질문이에요.
-export const ACTIVE_QUESTIONS = [2, 4, 7, 9, 17, 12, 15, 16, 18, 19, 20];
+export const ACTIVE_QUESTIONS = [21, 4, 7, 9, 17, 12, 15, 16, 18, 19, 20];
 
 export function question(idx: number, ownerName: string): string {
   const t = TEMPLATES[idx] ?? TEMPLATES[0];
