@@ -3,11 +3,11 @@ import { YEAR } from './season';
 
 export type CardNote = { ownerName: string; day: number; question: string; body: string; authorName: string | null };
 
-const PEN = '"Nanum Pen Script", "Gowun Dodum", cursive';
-const UI = '"Gowun Dodum", sans-serif';
-const SERIF = '"Gowun Batang", serif';
+export const PEN = '"Nanum Pen Script", "Gowun Dodum", cursive';
+export const UI = '"Gowun Dodum", sans-serif';
+export const SERIF = '"Gowun Batang", serif';
 
-function wrapLines(ctx: CanvasRenderingContext2D, text: string, maxW: number): string[] {
+export function wrapLines(ctx: CanvasRenderingContext2D, text: string, maxW: number): string[] {
   const out: string[] = [];
   for (const para of text.split('\n')) {
     let line = '';
@@ -27,7 +27,7 @@ function wrapLines(ctx: CanvasRenderingContext2D, text: string, maxW: number): s
   return out;
 }
 
-function roundRect(ctx: CanvasRenderingContext2D, x: number, y: number, w: number, h: number, r: number) {
+export function roundRect(ctx: CanvasRenderingContext2D, x: number, y: number, w: number, h: number, r: number) {
   ctx.beginPath();
   ctx.moveTo(x + r, y);
   ctx.arcTo(x + w, y, x + w, y + h, r);

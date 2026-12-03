@@ -2,6 +2,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { House, DrawerInfo, useRattle } from './House';
 import { useToast, sleep } from './useToast';
+import RecapView from './RecapView';
 import { CardNote, drawNoteCard, cardFileName, noteShareText } from '@/lib/noteCard';
 
 type OpenedNote = { id: string; question: string; body: string; authorName: string | null };
@@ -26,6 +27,7 @@ export default function OwnerView(p: Props) {
   const [toast, toastNode] = useToast();
   const rattle = useRattle();
   const [preview, setPreview] = useState<{ url: string; hint: string } | null>(null);
+  const [recapOpen, setRecapOpen] = useState(false);
   const [cardBusy, setCardBusy] = useState<string | null>(null);
   // 공유·저장을 누를 때 기다리지 않도록 서랍이 열리면 쪽지 카드 이미지를 미리 그려 둬요.
   const cards = useRef<Record<string, Promise<Blob | null>>>({});
@@ -92,6 +94,7 @@ export default function OwnerView(p: Props) {
   const days: number[] = [];
   for (let d = p.startDay; d <= 31; d++) days.push(d);
   const total = Object.values(p.counts).reduce((a, b) => a + b, 0);
+  const allOpened = days.length > 0 && days.every(d => opened.has(d));
   const emptyLeft = days.filter(d => !p.counts[d]).length;
 
   const status = (d: number) =>
@@ -126,7 +129,12 @@ export default function OwnerView(p: Props) {
   }
 
   function closeSheet() {
-    if (sheet) setOpened(prev => new Set(prev).add(sheet.day));
+    if (sheet) {
+      const next = new Set(opened).add(sheet.day);
+      setOpened(next);
+      // 마지막 서랍까지 모두 열면 올해 돌아보기를 바로 보여줘요.
+      if (days.every(d => next.has(d))) setRecapOpen(true);
+    }
     setSheet(null);
     setPulling(null);
   }
@@ -161,6 +169,7 @@ export default function OwnerView(p: Props) {
 
       <div className="tags">
         <span className="ptag">빈 서랍 {emptyLeft}개</span>
+        {allOpened && <button type="button" className="ptag btn" onClick={() => setRecapOpen(true)}>올해 돌아보기</button>}
         <button type="button" className="ptag btn" onClick={share}>링크 보내기</button>
       </div>
 
@@ -206,6 +215,7 @@ export default function OwnerView(p: Props) {
           <button type="button" className="ghost" onClick={closePreview}>닫기</button>
         </div>
       )}
+      {recapOpen && <RecapView houseId={p.houseId} ownerName={p.ownerName} onClose={() => setRecapOpen(false)} />}
       {toastNode}
     </main>
   );

@@ -24,3 +24,8 @@ create index if not exists notes_house_day on notes (house_id, day);
 
 alter table houses enable row level security;
 alter table notes enable row level security;
+
+-- 서버(service_role)가 테이블을 쓸 수 있도록 권한을 줘요. 새 Supabase 프로젝트는 SQL로 만든 테이블에 자동으로 주지 않아요.
+grant usage on schema public to service_role;
+grant all on table public.houses to service_role;
+grant all on table public.notes to service_role;

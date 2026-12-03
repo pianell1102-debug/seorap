@@ -29,6 +29,7 @@ export interface Store {
   addNote(n: Omit<Note, 'id' | 'createdAt'>): Promise<Note>;
   noteCounts(houseId: string): Promise<Record<number, number>>;
   notesForDay(houseId: string, day: number): Promise<Note[]>;
+  allNotes(houseId: string): Promise<Note[]>;
 }
 
 /* ---------- 로컬 개발용: .data/db.json ---------- */
@@ -78,7 +79,9 @@ const fileStore: Store = {
     return c;
   }),
   notesForDay: (houseId, day) => withDb(db =>
-    db.notes.filter(n => n.houseId === houseId && n.day === day).sort((a, b) => a.createdAt.localeCompare(b.createdAt)))
+    db.notes.filter(n => n.houseId === houseId && n.day === day).sort((a, b) => a.createdAt.localeCompare(b.createdAt))),
+  allNotes: houseId => withDb(db =>
+    db.notes.filter(n => n.houseId === houseId).sort((a, b) => a.createdAt.localeCompare(b.createdAt)))
 };
 
 /* ---------- 배포용: Supabase (supabase/schema.sql) ---------- */
@@ -111,6 +114,10 @@ function supabaseStore(sb: SupabaseClient): Store {
     },
     async notesForDay(houseId, day) {
       const rows = check(await sb.from('notes').select('*').eq('house_id', houseId).eq('day', day).order('created_at'));
+      return (rows as any[]).map(toNote);
+    },
+    async allNotes(houseId) {
+      const rows = check(await sb.from('notes').select('*').eq('house_id', houseId).order('created_at'));
       return (rows as any[]).map(toNote);
     }
   };
