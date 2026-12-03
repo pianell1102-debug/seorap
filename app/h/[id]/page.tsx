@@ -20,7 +20,7 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
   if (!house) return { title: '서랍 집' };
   const origin = await siteOrigin();
   const title = `${house.ownerName}의 ${YEAR} 어드벤트 캘린더`;
-  const description = `${callName(house.ownerName)}에게 올해의 쪽지 한 장 넣어주세요. 12월 31일까지 하루에 한 서랍씩 열어봐요.`;
+  const description = `${callName(house.ownerName)}에게 연말까지 하나씩 열어볼 쪽지를 보내주세요.`;
   return {
     title,
     description,

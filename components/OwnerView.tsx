@@ -141,7 +141,7 @@ export default function OwnerView(p: Props) {
   }
 
   async function share() {
-    const data = { title: `${p.ownerName}의 ${YEAR} 어드벤트 캘린더`, text: `${p.callName}에게 올해의 쪽지 한 장 넣어줘!`, url: p.shareUrl };
+    const data = { title: `${p.ownerName}의 ${YEAR} 어드벤트 캘린더`, url: p.shareUrl };
     if (navigator.share) {
       try { await navigator.share(data); return; } catch (e) { if ((e as Error).name === 'AbortError') return; }
     }
