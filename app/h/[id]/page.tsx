@@ -5,7 +5,7 @@ import { store } from '@/lib/store';
 import { isOwner, ownerCookie } from '@/lib/owner';
 import { seasonDay, YEAR } from '@/lib/season';
 import { callName, eunNeun } from '@/lib/korean';
-import { QUESTION_COUNT, questionList } from '@/lib/questions';
+import { ACTIVE_QUESTIONS, questionList } from '@/lib/questions';
 import { dateLabel, siteOrigin } from '@/lib/site';
 import OwnerView from '@/components/OwnerView';
 import FriendView from '@/components/FriendView';
@@ -64,7 +64,8 @@ export default async function HousePage({ params }: Params) {
       startDay={house.startDay}
       counts={counts}
       questions={questionList(house.ownerName)}
-      initialQuestion={Math.floor(Math.random() * QUESTION_COUNT)}
+      active={ACTIVE_QUESTIONS}
+      initialQuestion={ACTIVE_QUESTIONS[Math.floor(Math.random() * ACTIVE_QUESTIONS.length)]}
       closed={today > 31}
     />
   );

@@ -1,7 +1,7 @@
 import { NextResponse } from 'next/server';
 import { store } from '@/lib/store';
 import { pickDrawer, seasonDay } from '@/lib/season';
-import { QUESTION_COUNT } from '@/lib/questions';
+import { ACTIVE_QUESTIONS } from '@/lib/questions';
 
 // 친구가 쪽지 넣기: 서버가 들어갈 서랍을 정해서 알려줘요.
 export async function POST(req: Request, { params }: { params: Promise<{ id: string }> }) {
@@ -19,7 +19,7 @@ export async function POST(req: Request, { params }: { params: Promise<{ id: str
 
   if (!text) return NextResponse.json({ error: '쪽지를 먼저 써주세요' }, { status: 400 });
   if (text.length > 300) return NextResponse.json({ error: '쪽지는 300자까지 쓸 수 있어요' }, { status: 400 });
-  if (!Number.isInteger(questionIdx) || questionIdx < 0 || questionIdx >= QUESTION_COUNT) {
+  if (!Number.isInteger(questionIdx) || questionIdx < 0 || !ACTIVE_QUESTIONS.includes(questionIdx)) {
     return NextResponse.json({ error: '질문을 다시 골라주세요' }, { status: 400 });
   }
   if (rawName.length > 12) return NextResponse.json({ error: '이름은 12자까지 쓸 수 있어요' }, { status: 400 });

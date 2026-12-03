@@ -17,10 +17,16 @@ const TEMPLATES = [
   '{n}랑 내년에 꼭 같이 하고 싶은 것',
   '{n}에게 꼭 해주고 싶었는데 못 한 말',
   '{n}랑 함께한 올해의 장면 하나',
-  '{n}가 올해 제일 행복해 보였던 때는?'
+  '{n}가 올해 제일 행복해 보였던 때는?',
+  '{n}는 뭘 할 때 멋져 보여?',
+  '{n}의 MBTI를 맞춘다면?',
+  '{n}에게 아무 말이나 남겨줘!'
 ];
 
 export const QUESTION_COUNT = TEMPLATES.length;
+
+// 친구에게 새로 보여줄 질문 번호예요. 빠진 번호는 이미 받은 쪽지를 위해 목록에만 남겨둔 질문이에요.
+export const ACTIVE_QUESTIONS = [0, 2, 4, 5, 7, 9, 12, 15, 16, 17];
 
 export function question(idx: number, ownerName: string): string {
   const t = TEMPLATES[idx] ?? TEMPLATES[0];

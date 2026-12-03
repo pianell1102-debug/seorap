@@ -12,6 +12,7 @@ type Props = {
   startDay: number;
   counts: Record<number, number>;
   questions: string[];
+  active: number[];
   initialQuestion: number;
   closed: boolean;
 };
@@ -41,7 +42,7 @@ export default function FriendView(p: Props) {
 
   function reroll() {
     let n = qi;
-    while (n === qi && p.questions.length > 1) n = Math.floor(Math.random() * p.questions.length);
+    while (n === qi && p.active.length > 1) n = p.active[Math.floor(Math.random() * p.active.length)];
     setQi(n);
   }
 
