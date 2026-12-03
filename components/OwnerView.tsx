@@ -3,6 +3,7 @@ import { useEffect, useRef, useState } from 'react';
 import { House, DrawerInfo, useRattle } from './House';
 import { useToast, sleep } from './useToast';
 import RecapView from './RecapView';
+import { YEAR } from '@/lib/season';
 import { CardNote, drawNoteCard, cardFileName, noteShareText } from '@/lib/noteCard';
 
 type OpenedNote = { id: string; question: string; body: string; authorName: string | null };
@@ -59,7 +60,7 @@ export default function OwnerView(p: Props) {
       if (blob && navigator.share && navigator.canShare) {
         const file = new File([blob], cardFileName(day), { type: 'image/png' });
         if (navigator.canShare({ files: [file] })) {
-          try { await navigator.share({ files: [file], text: `${p.ownerName}의 서랍 집 ${day}번 서랍` }); return; }
+          try { await navigator.share({ files: [file], text: `${p.ownerName}의 ${YEAR} 어드벤트 캘린더 ${day}번 서랍` }); return; }
           catch (e) { if ((e as Error).name === 'AbortError') return; }
         }
       }
@@ -140,7 +141,7 @@ export default function OwnerView(p: Props) {
   }
 
   async function share() {
-    const data = { title: `${p.ownerName}의 서랍 집`, text: `${p.callName}에게 올해의 쪽지 한 장 넣어줘!`, url: p.shareUrl };
+    const data = { title: `${p.ownerName}의 ${YEAR} 어드벤트 캘린더`, text: `${p.callName}에게 올해의 쪽지 한 장 넣어줘!`, url: p.shareUrl };
     if (navigator.share) {
       try { await navigator.share(data); return; } catch (e) { if ((e as Error).name === 'AbortError') return; }
     }
@@ -158,7 +159,7 @@ export default function OwnerView(p: Props) {
     <main className="app">
       <header className="head">
         <span className="eyebrow">{p.dateLabel}</span>
-        <h1 className="title">{p.ownerName}의 서랍 집</h1>
+        <h1 className="title">{p.ownerName}의 {YEAR} 어드벤트 캘린더</h1>
         <p className="sub">
           {total > 0 ? <>친구들이 쪽지 <b>{total}장</b>을 넣어줬어요. </> : <>아직 쪽지가 없어요. 링크를 보내 친구들에게 부탁해 보세요. </>}
           {notStarted && <>서랍은 {p.startDay === 1 ? '12월 1일' : '내일'}부터 하루에 하나씩 열 수 있어요.</>}

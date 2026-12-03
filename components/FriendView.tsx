@@ -1,5 +1,6 @@
 'use client';
 import { useRef, useState } from 'react';
+import { YEAR } from '@/lib/season';
 import { House, DrawerInfo } from './House';
 import { useToast, sleep, reducedMotion } from './useToast';
 
@@ -105,7 +106,7 @@ export default function FriendView(p: Props) {
     return (
       <main className="app">
         <header className="head">
-          <span className="eyebrow">{p.ownerName}의 서랍 집</span>
+          <span className="eyebrow">{p.ownerName}의 {YEAR} 어드벤트 캘린더</span>
           <h1 className="title">올해 서랍 집은 문을 닫았어요</h1>
           <p className="sub">{p.ownerTopic} 친구들이 넣어준 쪽지 {total}장을 모두 열어봤어요.</p>
         </header>
@@ -147,7 +148,7 @@ export default function FriendView(p: Props) {
   return (
     <main className="app">
       <header className="head">
-        <span className="eyebrow">{p.ownerName}의 서랍 집</span>
+        <span className="eyebrow">{p.ownerName}의 {YEAR} 어드벤트 캘린더</span>
         <h1 className="title">{phase === 'done' ? '쪽지를 넣었어요!' : '쪽지를 서랍에 넣는 중…'}</h1>
       </header>
       <House roofId="friend" drawers={drawers} ref={houseRef} />

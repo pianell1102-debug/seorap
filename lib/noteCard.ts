@@ -75,8 +75,11 @@ export async function drawNoteCard(n: CardNote): Promise<Blob> {
 
   // 위 제목
   ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic';
-  ctx.fillStyle = '#fbeee0'; ctx.font = `700 60px ${SERIF}`;
-  ctx.fillText(`${n.ownerName}의 서랍 집`, W / 2, top - 120);
+  ctx.fillStyle = '#fbeee0';
+  const title = `${n.ownerName}의 ${YEAR} 어드벤트 캘린더`;
+  let ts = 60;
+  for (; ts > 34; ts -= 2) { ctx.font = `700 ${ts}px ${SERIF}`; if (ctx.measureText(title).width <= W - 100) break; }
+  ctx.fillText(title, W / 2, top - 120);
   ctx.fillStyle = '#ffcf7a'; ctx.font = `58px ${PEN}`;
   ctx.fillText(`${n.day}번 서랍 · 12월 ${n.day}일`, W / 2, top - 46);
 
@@ -117,5 +120,5 @@ export async function drawNoteCard(n: CardNote): Promise<Blob> {
 export const cardFileName = (day: number) => `서랍집-${day}번서랍.png`;
 
 export function noteShareText(n: CardNote): string {
-  return `${n.ownerName}의 서랍 집 · ${n.day}번 서랍\n\nQ. ${n.question}\n"${n.body}"\n— ${n.authorName || '익명의 친구'}`;
+  return `${n.ownerName}의 ${YEAR} 어드벤트 캘린더 · ${n.day}번 서랍\n\nQ. ${n.question}\n"${n.body}"\n— ${n.authorName || '익명의 친구'}`;
 }

@@ -3,7 +3,7 @@ import { cookies } from 'next/headers';
 import { notFound } from 'next/navigation';
 import { store } from '@/lib/store';
 import { isOwner, ownerCookie } from '@/lib/owner';
-import { seasonDay } from '@/lib/season';
+import { seasonDay, YEAR } from '@/lib/season';
 import { callName, eunNeun } from '@/lib/korean';
 import { QUESTION_COUNT, questionList } from '@/lib/questions';
 import { dateLabel, siteOrigin } from '@/lib/site';
@@ -19,7 +19,7 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const house = await store().getHouse(id);
   if (!house) return { title: '서랍 집' };
   const origin = await siteOrigin();
-  const title = `${house.ownerName}의 서랍 집`;
+  const title = `${house.ownerName}의 ${YEAR} 어드벤트 캘린더`;
   const description = `${callName(house.ownerName)}에게 올해의 쪽지 한 장 넣어주세요. 12월 31일까지 하루에 한 서랍씩 열어봐요.`;
   return {
     title,

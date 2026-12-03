@@ -26,8 +26,11 @@ export async function drawRecapCard(r: RecapData): Promise<Blob> {
   ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
 
   ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic';
-  ctx.fillStyle = '#fbeee0'; ctx.font = `700 64px ${SERIF}`;
-  ctx.fillText(`${r.ownerName}의 ${YEAR}`, W / 2, 150);
+  ctx.fillStyle = '#fbeee0';
+  const title = `${r.ownerName}의 ${YEAR} 어드벤트 캘린더`;
+  let ts = 64;
+  for (; ts > 34; ts -= 2) { ctx.font = `700 ${ts}px ${SERIF}`; if (ctx.measureText(title).width <= W - 100) break; }
+  ctx.fillText(title, W / 2, 150);
   ctx.fillStyle = '#ffcf7a'; ctx.font = `62px ${PEN}`;
   ctx.fillText('친구들이 본 한 해', W / 2, 225);
   ctx.fillStyle = 'rgba(251,238,224,.85)'; ctx.font = `38px ${UI}`;
