@@ -123,8 +123,7 @@ export default function FriendView(p: Props) {
         <header className="head">
           <h1 className="title">{p.callName}에게 올해의 쪽지 한 장</h1>
           <p className="sub">
-            {total > 0 ? <>벌써 쪽지 <b>{total}장</b>이 들어있어요. 받은 쪽지는 하루에 하나씩 열어봐요. </> : <>첫 번째 쪽지를 넣어주세요. </>}
-            {p.ownerTopic}
+            {total > 0 ? <>벌써 쪽지 <b>{total}장</b>이 들어있어요.<br />받은 쪽지는 하루에 하나씩 열어봐요.</> : <>첫 번째 쪽지를 넣어주세요.</>}
           </p>
         </header>
         <form className="paper" onSubmit={e => { e.preventDefault(); send(); }}>
