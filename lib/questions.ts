@@ -26,7 +26,7 @@ const TEMPLATES = [
 export const QUESTION_COUNT = TEMPLATES.length;
 
 // 친구에게 새로 보여줄 질문 번호예요. 빠진 번호는 이미 받은 쪽지를 위해 목록에만 남겨둔 질문이에요.
-export const ACTIVE_QUESTIONS = [0, 2, 4, 5, 7, 9, 12, 15, 16, 17];
+export const ACTIVE_QUESTIONS = [0, 2, 4, 5, 17, 7, 9, 12, 15, 16];
 
 export function question(idx: number, ownerName: string): string {
   const t = TEMPLATES[idx] ?? TEMPLATES[0];
